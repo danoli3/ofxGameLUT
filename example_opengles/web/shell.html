@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ofxGameLUT · OpenGL ES</title>
+<style>
+html,body { margin:0; width:100%; height:100%; background:#141414; overflow:hidden; }
+canvas { display:block; width:100%; height:100%; touch-action:none; outline:none; }
+#lut-validation { position:fixed; bottom:0; color:white; background:#141414; white-space:pre-wrap; }
+#error { color:#fff; position:fixed; inset:20px; pointer-events:none; }
+</style>
+<canvas id="canvas" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
+<div id="error"></div>
+<script>
+var Module = {
+    canvas: document.getElementById('canvas'),
+    print: (...args) => console.log(...args),
+    printErr: (...args) => console.error(...args),
+    onAbort: (reason) => { document.getElementById('error').textContent = 'Unable to start: '+reason; }
+};
+Module.canvas.addEventListener('webglcontextlost', (event) => {
+    event.preventDefault();
+    document.getElementById('error').textContent = 'Graphics context lost. Reload to restart.';
+});
+</script>
+{{{ SCRIPT }}}
+</html>

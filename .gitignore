@@ -1,0 +1,16 @@
+.DS_Store
+**/obj/
+**/build/
+**/__pycache__/
+**/bin/*
+!**/bin/data/
+!**/bin/data/.gitkeep
+!/example-matrix/bin/data/lobby-neutral.png
+**/*.xcodeproj/xcuserdata/
+
+# Generated automatically by the oF make/project generator templates.
+example-*/openFrameworks-Info.plist
+example_opengles/openFrameworks-Info.plist
+
+# Private Matrix grading study; keep code and film media local.
+/example_matrix/
